@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:50;background:rgba(11,18,34,.97);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo img{height:60px;display:block}
-nav{display:flex;gap:26px;align-items:center;font-size:13.5px;color:var(--mute)}
+nav{display:flex;gap:22px;align-items:center;font-size:13.5px;color:var(--mute)}
 nav a:hover{color:var(--ink)}
 .pill{border:1px solid var(--sand);color:var(--sand);padding:8px 16px;border-radius:99px;transition:.25s}
 nav a.pill:hover{background:var(--sand);color:var(--bg)}
@@ -34,7 +34,7 @@ nav a.pill:hover{background:var(--sand);color:var(--bg)}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .loc{color:var(--mute);font-size:14px}
 h1{font-size:clamp(30px,4vw,56px);line-height:1;margin:0 0 28px}
-h1 .l1{display:block;font-family:'Mrs Saint Delafield','Allura',cursive;font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:0;font-size:clamp(58px,7.4vw,106px);line-height:.8;color:var(--ink);margin:0 0 -.02em -.02em;transform:rotate(-1.5deg);transform-origin:left bottom}
+h1 .l1{display:block;font-family:'Mrs Saint Delafield','Allura',cursive;font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:0;font-size:clamp(58px,7.4vw,106px);line-height:.8;color:var(--ink);margin:0 0 -.02em -.02em;transform:rotate(-1.5deg);transform-origin:left bottom;-webkit-text-stroke:2px var(--bg);paint-order:stroke fill;position:relative;z-index:1}
 h1 .l2{display:block;line-height:.95}
 h1 .l2 .d{font-size:1.3em}
 h1 .l2 em{font-size:1.3em;display:inline-block;position:relative;line-height:1}
@@ -126,22 +126,26 @@ footer .w{display:flex;justify-content:space-between}
 .mo .body{max-width:1100px;margin:0 auto;padding:26px 22px 80px}
 .mo .body img{width:100%;display:block;border-radius:14px;margin-bottom:22px;background:var(--navy)}
 .mo .body video{display:block;max-width:420px;width:100%;margin:0 auto 22px;border-radius:14px;border:1px solid var(--line)}
+.lang{margin-left:14px;position:relative;display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang::before{content:'';position:absolute;left:-15px;top:50%;transform:translateY(-50%);height:16px;width:1px;background:var(--line)}
+.lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;cursor:pointer;transition:.2s}
+.lang button:hover{color:var(--ink)}.lang button.on{background:var(--sand);color:var(--bg)}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.hero .w,.about{grid-template-columns:1fr}.arch{max-width:420px;margin:10px auto 70px}.vids{grid-template-columns:1fr 1fr}.about .pt{position:static}.pg{left:-4%}.pd{left:62%}.serv{grid-template-columns:1fr}}
-@media(max-width:600px){nav a:not(.pill){display:none}.grid{grid-template-columns:1fr}.sh p{max-width:none}section{padding-top:80px}.stats{gap:28px}}
+@media(max-width:600px){nav a:not(.pill){display:none}nav{gap:8px}.lang{margin-left:0}.lang::before{display:none}.lang button{padding:4px 7px;font-size:11px}.pill{padding:7px 12px;font-size:12.5px}header .logo img{height:44px}.grid{grid-template-columns:1fr}.sh p{max-width:none}section{padding-top:80px}.stats{gap:28px}}
 @media(prefers-reduced-motion:reduce){.strip div{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="w"><a href="#inicio" class="logo"><img src="logo.png" alt="José Caballero"></a>
-<nav><a href="#trabajos">Trabajos</a><a href="#video">Video</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto" class="pill">Contacto</a></nav></div></header>
+<nav><a href="#trabajos" data-t="n1">Trabajos</a><a href="#video" data-t="n2">Video</a><a href="#sobre-mi" data-t="n3">Sobre mí</a><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button></div><a href="#contacto" class="pill" data-t="n4">Contacto</a></nav></div></header>
 
 <main id="inicio">
 <div class="hero"><div class="w">
  <div>
   
-  <h1 class="serif"><span class="l1">Ordeno tus ideas</span><span class="l2"><span class="d">y las diseño</span><br><em>con criterio.</em></span></h1>
-  <p>Soy José, diseñador de Asunción, Paraguay. Hago campañas, identidades de marca, contenido para redes, piezas editoriales, video y motion.</p>
-  <div class="btns"><a href="#trabajos" class="btn p">Ver trabajos</a><a href="CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g">Ver CV</a></div>
+  <h1 class="serif"><span class="l1" data-t="h1a">Ordeno tus ideas</span><span class="l2"><span class="d" data-t="h1b">y las diseño</span><br><em data-t="h1c">con criterio.</em></span></h1>
+  <p data-t="hp">Soy José, diseñador de Asunción, Paraguay. Hago campañas, identidades de marca, contenido para redes, piezas editoriales, video y motion.</p>
+  <div class="btns"><a href="#trabajos" class="btn p" data-t="b1">Ver trabajos</a><a href="CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g" data-t="b2">Ver CV</a></div>
  </div>
  <div class="arch">
     <figure class="pol p1"><img src="p_br0.webp" alt="CPS" loading="eager"><small>CPS</small></figure>
@@ -161,42 +165,42 @@ footer .w{display:flex;justify-content:space-between}
 <div class="strip"><div id="mq"></div></div>
 
 <section id="trabajos"><div class="w">
- <div class="sh"><div><h2 class="serif">Trabajos que me <em>representan.</em></h2></div><p>Identidades, campañas y piezas para redes que hice para marcas e instituciones.</p></div>
+ <div class="sh"><div><h2 class="serif" data-t="t1">Trabajos que me <em>representan.</em></h2></div><p data-t="d1">Identidades, campañas y piezas para redes que hice para marcas e instituciones.</p></div>
  <div class="chips" id="chips"></div>
  <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="video"><div class="w">
- <div class="sh"><div><h2 class="serif">Video y <em>motion.</em></h2></div><p>Motion graphics y reels verticales para redes sociales.</p></div>
+ <div class="sh"><div><h2 class="serif" data-t="t2">Video y <em>motion.</em></h2></div><p data-t="d2">Motion graphics y reels verticales para redes sociales.</p></div>
  <div class="vids" id="vids"></div>
 </div></section>
 
 <section id="sobre-mi"><div class="w about">
- <div class="pt"><img src="jose-full.webp" alt="José Caballero" loading="lazy"><span>yo, en la oficina</span></div>
+ <div class="pt"><img src="jose-full.webp" alt="José Caballero" loading="lazy"><span data-t="cap">yo, en la oficina</span></div>
  <div>
   
-  <h2 class="serif">Sobre <em>mí.</em></h2>
-  <p>Diseñador gráfico y creativo digital, con experiencia en agencias, instituciones educativas y empresas del sector financiero. Participo en la conceptualización, los key visuals y la ejecución de campañas.</p>
-  <p>Mi especialidad es el <b style="color:var(--sand)">diseño y la edición financiera</b>, y es mi fuerte: convertir tasas, productos de inversión y contenido de mercado en piezas claras, confiables y atractivas, tanto en campañas como en video y motion.</p>
-  <p>Trabajo a diario con Illustrator, Photoshop y herramientas de IA integradas al flujo de producción. Vengo de gastronomía y hotelería (2013–2019) y desde 2020 me dedico al diseño.</p>
-  <p>Como miembro de la <b style="color:var(--sand)">RESERVA MILITAR ACTIVA</b>, el entrenamiento me dio la <b style="color:var(--sand)">disciplina</b> para lograr objetivos que antes no creía posibles, y hoy me siento cómodo ante los <b style="color:var(--sand)">desafíos</b>. También me aportó <b style="color:var(--sand)">liderazgo</b> y <b style="color:var(--sand)">trabajo en equipo</b>, además de formación en <b style="color:var(--sand)">primeros auxilios</b> en el Ejército y en la Cruz Roja.</p>
-  <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>Identidad de marca</span><span>Redes sociales</span><span>Diseño editorial</span><span>Video y motion</span><span>IA en el flujo de trabajo</span><span>UX/UI fundamentos</span></div>
-  <div class="stats"><div><b>+1000</b><small>piezas gráficas y sus variantes</small></div><div><b>6</b><small>años en diseño</small></div></div>
+  <h2 class="serif" data-t="t3">Sobre <em>mí.</em></h2>
+  <p data-t="a1">Diseñador gráfico y creativo digital, con experiencia en agencias, instituciones educativas y empresas del sector financiero. Participo en la conceptualización, los key visuals y la ejecución de campañas.</p>
+  <p data-t="a2">Mi especialidad es el <b style="color:var(--sand)">diseño y la edición financiera</b>, y es mi fuerte: convertir tasas, productos de inversión y contenido de mercado en piezas claras, confiables y atractivas, tanto en campañas como en video y motion.</p>
+  <p data-t="a3">Trabajo a diario con Illustrator, Photoshop y herramientas de IA integradas al flujo de producción. Vengo de gastronomía y hotelería (2013–2019) y desde 2020 me dedico al diseño.</p>
+  <p data-t="a4">Como miembro de la <b style="color:var(--sand)">RESERVA MILITAR ACTIVA</b>, el entrenamiento me dio la <b style="color:var(--sand)">disciplina</b> para lograr objetivos que antes no creía posibles, y hoy me siento cómodo ante los <b style="color:var(--sand)">desafíos</b>. También me aportó <b style="color:var(--sand)">liderazgo</b> y <b style="color:var(--sand)">trabajo en equipo</b>, además de formación en <b style="color:var(--sand)">primeros auxilios</b> en el Ejército y en la Cruz Roja.</p>
+  <div class="tools"><span data-t="tl0">Illustrator</span><span data-t="tl1">Photoshop</span><span data-t="tl2">Identidad de marca</span><span data-t="tl3">Redes sociales</span><span data-t="tl4">Diseño editorial</span><span data-t="tl5">Video y motion</span><span data-t="tl6">IA en el flujo de trabajo</span><span data-t="tl7">UX/UI fundamentos</span></div>
+  <div class="stats"><div><b>+1000</b><small data-t="s1">piezas gráficas y sus variantes</small></div><div><b>6</b><small data-t="s2">años en diseño</small></div></div>
   <div class="exp">
-   <div><span><b>Diseñador Gráfico &amp; Content Creative</b><small>Grupo Trifecta S.A. · Index Casa de Bolsa · Smartum ITS</small></span><em>abr 2024 – hoy</em></div>
-   <div><span><b>Asistente de cátedra · Diplomado UX/UI</b><small>Universidad Comunera (UCOM)</small></span><em>ago – nov 2024</em></div>
-   <div><span><b>Redactor creativo y de contenido</b><small>PWR Agency / Zazil Bar · Freelance</small></span><em>freelance</em></div>
+   <div><span><b data-t="r1">Diseñador Gráfico &amp; Content Creative</b><small>Grupo Trifecta S.A. · Index Casa de Bolsa · Smartum ITS</small></span><em data-t="r1d">abr 2024 – hoy</em></div>
+   <div><span><b data-t="r2">Asistente de cátedra · Diplomado UX/UI</b><small>Universidad Comunera (UCOM)</small></span><em data-t="r2d">ago – nov 2024</em></div>
+   <div><span><b data-t="r3">Redactor creativo y de contenido</b><small>PWR Agency / Zazil Bar · Freelance</small></span><em>freelance</em></div>
   </div>
  </div>
 </div></section>
 
 <section id="contacto" class="contact"><div class="w">
  
- <h2 class="serif">¿Tienes un proyecto en mente? <em>Escríbeme.</em></h2>
+ <h2 class="serif" data-t="t4">¿Tienes un proyecto en mente? <em>Escríbeme.</em></h2>
  <div class="links"><a class="btn p" href="mailto:caballero100294@gmail.com">caballero100294@gmail.com</a><a class="btn g" href="https://wa.me/595971778534" target="_blank" rel="noopener">WhatsApp +595 971 778 534</a></div>
 </div></section>
 </main>
-<footer><div class="w"><span>© José Caballero · Asunción, Paraguay</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<footer><div class="w"><span data-t="f1">© José Caballero · Asunción, Paraguay</span><a href="#inicio" data-t="f2">Volver arriba ↑</a></div></footer>
 
 <div class="mo" id="mo" role="dialog" aria-modal="true"><div class="top"><b id="mt"></b><div><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Siguiente">›</button><button id="cl" aria-label="Cerrar">×</button></div></div><div class="body" id="mb"></div></div>
 
@@ -230,16 +234,78 @@ const cats=['Todos',...new Set(P.map(p=>p.c))];
 $('#chips').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
 $('#grid').innerHTML=P.map((p,i)=>`<a class="card" href="#" data-i="${i}" data-c="${p.c}"><div class="im"><img src="${cover[p.k]}.webp" alt="${p.t}" loading="lazy"></div><div class="meta"><b>${p.t}</b><small>${p.n}</small></div></a>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='Todos'&&c.dataset.c!==b.dataset.c))};
-$('#vids').innerHTML=V.map(v=>`<div class="vid"><video src="${v[0]}.mp4" controls playsinline preload="none" poster=""></video><b>${v[1]}</b><small>${v[2]}</small></div>`).join('');
-document.querySelectorAll('.vid video').forEach(v=>{v.preload='metadata'});
+$('#vids').innerHTML=V.map(v=>`<div class="vid"><video src="${v[0]}.mp4" controls playsinline preload="none" poster="poster_${v[0]}.webp"></video><b>${v[1]}</b><small>${v[2]}</small></div>`).join('');
+document.querySelectorAll('.vid video').forEach(v=>{v.preload='none'});
 let cur=0;
-function open_(i){cur=(i+P.length)%P.length;const p=P[cur];$('#mt').textContent=p.t;
- $('#mb').innerHTML=`<img src="${p.h}.webp" alt="${p.t}">`+(p.v||[]).map(v=>`<video src="${v}.mp4" controls playsinline preload="metadata"></video>`).join('')+p.g.map(g=>`<img src="${g}.webp" loading="lazy" alt="">`).join('');
+function open_(i){cur=(i+P.length)%P.length;const p=P[cur];$('#mt').textContent=TT(cur);
+ $('#mb').innerHTML=`<img src="${p.h}.webp" alt="${TT(cur)}">`+(p.v||[]).map(v=>`<video src="${v}.mp4" controls playsinline preload="none" poster="poster_${v}.webp"></video>`).join('')+p.g.map(g=>`<img src="${g}.webp" loading="lazy" alt="">`).join('');
  $('#mo').classList.add('on');$('#mo').scrollTop=0;document.body.style.overflow='hidden'}
 function close_(){$('#mo').classList.remove('on');document.body.style.overflow='';document.querySelectorAll('#mb video').forEach(v=>v.pause())}
 $('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;e.preventDefault();open_(+c.dataset.i)};
 $('#cl').onclick=close_;$('#pv').onclick=()=>open_(cur-1);$('#nx').onclick=()=>open_(cur+1);
 addEventListener('keydown',e=>{if(!$('#mo').classList.contains('on'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')open_(cur+1);if(e.key==='ArrowLeft')open_(cur-1)});
+
+/* ===== idiomas ===== */
+const L={
+en:{n1:'Work',n2:'Video',n3:'About',n4:'Contact',h1a:'Your ideas, sorted',h1b:'and designed',h1c:'with intent.',
+hp:'I\'m José, a designer from Asunción, Paraguay. I make campaigns, brand identities, social media content, editorial pieces, video and motion.',
+b1:'See work',b2:'View CV',
+t1:'Work that <em>represents me.</em>',d1:'Identities, campaigns and social media pieces I made for brands and institutions.',
+t2:'Video & <em>motion.</em>',d2:'Motion graphics and vertical reels for social media.',
+cap:'me, at the office',t3:'About <em>me.</em>',
+a1:'Graphic designer and digital creative with experience in agencies, educational institutions and financial-sector companies. I take part in concept development, key visuals and campaign execution.',
+a2:'My specialty is <b style="color:var(--sand)">financial design and editing</b>, and it is my strength: turning rates, investment products and market content into clear, trustworthy and appealing pieces, in campaigns as well as in video and motion.',
+a3:'I work daily with Illustrator, Photoshop and AI tools built into my production workflow. I come from hospitality and food service (2013–2019) and have worked in design since 2020.',
+a4:'As a member of the <b style="color:var(--sand)">ACTIVE MILITARY RESERVE</b>, training gave me the <b style="color:var(--sand)">discipline</b> to reach goals I once thought impossible, and today I feel comfortable facing <b style="color:var(--sand)">challenges</b>. It also gave me <b style="color:var(--sand)">leadership</b> and <b style="color:var(--sand)">teamwork</b>, plus <b style="color:var(--sand)">first-aid</b> training with the Army and the Red Cross.',
+tl0:'Illustrator',tl1:'Photoshop',tl2:'Brand identity',tl3:'Social media',tl4:'Editorial design',tl5:'Video & motion',tl6:'AI in my workflow',tl7:'UX/UI fundamentals',
+s1:'graphic pieces and their variants',s2:'years in design',
+r1:'Graphic Designer &amp; Content Creative',r1d:'Apr 2024 – present',r2:'Teaching assistant · UX/UI Diploma',r2d:'Aug – Nov 2024',r3:'Creative &amp; content writer',
+t4:'Got a project in mind? <em>Write me.</em>',f1:'© José Caballero · Asunción, Paraguay',f2:'Back to top ↑'},
+pt:{n1:'Trabalhos',n2:'Vídeo',n3:'Sobre mim',n4:'Contato',h1a:'Organizo suas ideias',h1b:'e as desenho',h1c:'com critério.',
+hp:'Sou o José, designer de Assunção, Paraguai. Faço campanhas, identidades de marca, conteúdo para redes sociais, peças editoriais, vídeo e motion.',
+b1:'Ver trabalhos',b2:'Ver CV',
+t1:'Trabalhos que me <em>representam.</em>',d1:'Identidades, campanhas e peças para redes sociais que fiz para marcas e instituições.',
+t2:'Vídeo e <em>motion.</em>',d2:'Motion graphics e reels verticais para redes sociais.',
+cap:'eu, no escritório',t3:'Sobre <em>mim.</em>',
+a1:'Designer gráfico e criativo digital, com experiência em agências, instituições de ensino e empresas do setor financeiro. Participo da conceituação, dos key visuals e da execução de campanhas.',
+a2:'Minha especialidade é o <b style="color:var(--sand)">design e a edição financeira</b>, e é o meu forte: transformar taxas, produtos de investimento e conteúdo de mercado em peças claras, confiáveis e atraentes, tanto em campanhas quanto em vídeo e motion.',
+a3:'Trabalho diariamente com Illustrator, Photoshop e ferramentas de IA integradas ao fluxo de produção. Venho da gastronomia e hotelaria (2013–2019) e desde 2020 me dedico ao design.',
+a4:'Como membro da <b style="color:var(--sand)">RESERVA MILITAR ATIVA</b>, o treinamento me deu a <b style="color:var(--sand)">disciplina</b> para alcançar objetivos que antes eu não acreditava serem possíveis, e hoje me sinto à vontade diante dos <b style="color:var(--sand)">desafios</b>. Também me trouxe <b style="color:var(--sand)">liderança</b> e <b style="color:var(--sand)">trabalho em equipe</b>, além de formação em <b style="color:var(--sand)">primeiros socorros</b> no Exército e na Cruz Vermelha.',
+tl0:'Illustrator',tl1:'Photoshop',tl2:'Identidade de marca',tl3:'Redes sociais',tl4:'Design editorial',tl5:'Vídeo e motion',tl6:'IA no fluxo de trabalho',tl7:'Fundamentos de UX/UI',
+s1:'peças gráficas e suas variações',s2:'anos em design',
+r1:'Designer Gráfico &amp; Content Creative',r1d:'abr 2024 – hoje',r2:'Assistente de cátedra · Diplomado UX/UI',r2d:'ago – nov 2024',r3:'Redator criativo e de conteúdo',
+t4:'Tem um projeto em mente? <em>Escreva para mim.</em>',f1:'© José Caballero · Assunção, Paraguai',f2:'Voltar ao topo ↑'}
+};
+const ES={};document.querySelectorAll('[data-t]').forEach(e=>{ES[e.dataset.t]=e.innerHTML});
+const TI={en:['Index · My first motion graphics','DOBA S.A. · Brand identity manual','Gerox · Brand identity manual','Interamericano · 2027 Campaign','CPS · 2027 Campaign','Reels for Red Educativa','2027 Brochures','Index · Brand identity manual','Index on social media','Smartum','Luqueñita','Cronos Academy','BACAN · Barbershop & Hair Salon','Adrianjosama · Press kit'],
+pt:['Index · Meu primeiro motion graphics','DOBA S.A. · Manual de identidade','Gerox · Manual de identidade','Interamericano · Campanha 2027','CPS · Campanha 2027','Reels para a Red Educativa','Brochuras 2027','Index · Manual de identidade','Index nas redes','Smartum','Luqueñita','Cronos Academy','BACAN · Barbearia & Salão','Adrianjosama · Press kit']};
+const NO={en:['1 video','30 pages','3 boards','pieces and signage','ads and screens','4 reels','per degree program','full manual','pieces','brand system','logo and applications','pieces','monthly content and reel','6 boards'],
+pt:['1 vídeo','30 págs.','3 lâminas','peças e sinalização','anúncios e telas','4 reels','por curso','manual completo','peças','sistema de marca','logotipo e aplicações','peças','conteúdo mensal e reel','6 lâminas']};
+const CT={en:{Todos:'All','Identidad visual':'Brand identity','Campañas':'Campaigns','Redes sociales':'Social media'},pt:{Todos:'Todos','Identidad visual':'Identidade visual','Campañas':'Campanhas','Redes sociales':'Redes sociais'}};
+const VT={en:[['Index · My first motion','Corporate motion graphics'],['Reel · Early Childhood Education','Interamericano'],['Reel · Career fair','Red Educativa'],['Reel · Caacupé','Red Educativa'],['Reel · Administration','Interamericano']],
+pt:[['Index · Meu primeiro motion','Motion graphics institucional'],['Reel · Educação Infantil','Interamericano'],['Reel · Feira de carreiras','Red Educativa'],['Reel · Caacupé','Red Educativa'],['Reel · Administração','Interamericano']]};
+const TKT={en:['Graphic design','Brand identity','Social media','Motion graphics','Editorial design','Video editing','Corporate presentations'],pt:['Design gráfico','Identidade de marca','Redes sociais','Motion graphics','Design editorial','Edição de vídeo','Apresentações corporativas']};
+const TTL={es:'José Caballero — Diseño gráfico y creativo digital',en:'José Caballero — Graphic designer & digital creative',pt:'José Caballero — Designer gráfico e criativo digital'};
+const ARIA={es:['Anterior','Siguiente','Cerrar'],en:['Previous','Next','Close'],pt:['Anterior','Próximo','Fechar']};
+let lang='es';
+function TT(i){return lang==='es'?P[i].t:TI[lang][i]}
+function setLang(l){
+ if(!{es:1,en:1,pt:1}[l])l='es';lang=l;
+ document.documentElement.lang=l;document.title=TTL[l];
+ document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=l==='es'?ES[k]:L[l][k]});
+ document.querySelectorAll('.chip').forEach(b=>{const c=b.dataset.c;b.textContent=l==='es'?c:(CT[l][c]||c)});
+ document.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i;c.querySelector('b').textContent=TT(i);c.querySelector('small').textContent=l==='es'?P[i].n:NO[l][i];c.querySelector('img').alt=TT(i)});
+ document.querySelectorAll('.vid').forEach((v,i)=>{v.querySelector('b').textContent=l==='es'?V[i][1]:VT[l][i][0];v.querySelector('small').textContent=l==='es'?V[i][2]:VT[l][i][1]});
+ document.querySelectorAll('#mq .t').forEach((e,i)=>{const T=l==='es'?TK:TKT[l];e.lastChild.textContent=T[i%TK.length]});
+ [['pv',0],['nx',1],['cl',2]].forEach(a=>$('#'+a[0]).setAttribute('aria-label',ARIA[l][a[1]]));
+ if($('#mo').classList.contains('on'))$('#mt').textContent=TT(cur);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+(function(){let l='';try{l=localStorage.getItem('lang')||''}catch(e){}
+ if(!l){const n=(navigator.language||'es').toLowerCase();l=n.indexOf('pt')===0?'pt':n.indexOf('en')===0?'en':'es'}
+ setLang(l)})();
 </script>
 <script>
 (function(){var h=document.querySelector('.hero');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
