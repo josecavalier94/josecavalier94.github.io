@@ -27,7 +27,12 @@ nav a.pill:hover{background:var(--sand);color:var(--bg)}
 .hero{padding:72px 0 80px}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .lab::before{content:"●";margin-right:10px;font-size:9px}
-h1{font-size:clamp(32px,4.4vw,62px);line-height:1;margin:22px 0 28px}
+h1{font-size:clamp(30px,4vw,56px);line-height:1;margin:22px 0 28px}
+h1 .l1{display:block;font-size:.62em;color:rgba(243,238,227,.62);letter-spacing:.02em;margin-bottom:.35em}
+h1 .l2{display:block;line-height:.95}
+h1 .l2 .d{font-size:1.18em}
+h1 .l2 em{font-size:1.5em;display:inline-block;position:relative;line-height:1}
+h1 .l2 em::after{content:"";position:absolute;left:0;right:6%;bottom:-.08em;height:.09em;background:linear-gradient(90deg,var(--sand),transparent);border-radius:9px}
 .hero p{max-width:470px;color:var(--mute);font-size:16px}
 .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .btn{display:inline-flex;gap:8px;align-items:center;padding:14px 24px;border-radius:99px;font-weight:600;font-size:14px;transition:.25s;cursor:pointer;border:1px solid var(--sand)}
@@ -47,15 +52,14 @@ h1{font-size:clamp(32px,4.4vw,62px);line-height:1;margin:22px 0 28px}
 .p5{width:41%;left:56%;top:39%;transform:rotate(-5deg);z-index:3}
 .p6{width:43%;left:12%;top:67%;transform:rotate(-4deg);z-index:2}
 .p7{width:40%;left:55%;top:66%;transform:rotate(7deg);z-index:2}
-.fl{position:absolute;z-index:6;width:42%;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);border:1px solid var(--line);transition:transform .5s}
-.fl img{display:block;width:100%}
-.fl.a{left:-14%;bottom:12%;transform:rotate(-6deg)}.fl.b{right:-12%;top:14%;transform:rotate(5deg);width:38%}
-.arch:hover .fl.a{transform:rotate(-8deg) translateY(-6px)}.arch:hover .fl.b{transform:rotate(7deg) translateY(-6px)}
+.pol.wd img{aspect-ratio:4/3}
+.pg{width:44%;left:-12%;top:52%;transform:rotate(-8deg);z-index:6}
+.pd{width:40%;left:66%;top:11%;transform:rotate(6deg);z-index:6}
 .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-34px;white-space:nowrap;background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);z-index:3}
 .strip{border-block:1px solid var(--line);background:rgba(22,33,58,.5);overflow:hidden;white-space:nowrap}
-.strip div{display:inline-flex;padding:16px 0;animation:mq 60s linear infinite;font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;will-change:transform}
-.strip .t{display:inline-flex;align-items:center;gap:9px;margin-right:54px;color:#F3EEE3;transition:color .35s,text-shadow .35s;font-variant-numeric:tabular-nums}
-.strip .t b{font-size:10px;letter-spacing:0;width:12px;text-align:center}
+.strip div{display:inline-flex;padding:24px 0;animation:mq 70s linear infinite;font-size:clamp(15px,1.5vw,19px);letter-spacing:.16em;font-weight:800;text-transform:uppercase;will-change:transform}
+.strip .t{display:inline-flex;align-items:center;gap:9px;margin-right:64px;color:#F3EEE3;transition:color .35s,text-shadow .35s;font-variant-numeric:tabular-nums}
+.strip .t b{font-size:.85em;letter-spacing:0;width:1.2em;text-align:center}
 .strip .t.up{color:#22C55E;text-shadow:0 0 14px rgba(34,197,94,.55)}
 .strip .t.dn{color:#EF4444;text-shadow:0 0 14px rgba(239,68,68,.55)}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -115,7 +119,7 @@ footer .w{display:flex;justify-content:space-between}
 .mo .body{max-width:1100px;margin:0 auto;padding:26px 22px 80px}
 .mo .body img{width:100%;display:block;border-radius:14px;margin-bottom:22px;background:var(--navy)}
 .mo .body video{display:block;max-width:420px;width:100%;margin:0 auto 22px;border-radius:14px;border:1px solid var(--line)}
-@media(max-width:900px){.hero .w,.about{grid-template-columns:1fr}.arch{max-width:420px;margin:10px auto 70px}.grid{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr 1fr}.about .pt{position:static}.fl.a{left:-4%}.fl.b{right:-4%}.serv{grid-template-columns:1fr}}
+@media(max-width:900px){.hero .w,.about{grid-template-columns:1fr}.arch{max-width:420px;margin:10px auto 70px}.grid{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr 1fr}.about .pt{position:static}.pg{left:-4%}.pd{left:62%}.serv{grid-template-columns:1fr}}
 @media(max-width:600px){nav a:not(.pill){display:none}.grid{grid-template-columns:1fr}.sh p{max-width:none}section{padding-top:80px}.stats{gap:28px}}
 @media(prefers-reduced-motion:reduce){.strip div{animation:none}}
 </style>
@@ -128,20 +132,21 @@ footer .w{display:flex;justify-content:space-between}
 <div class="hero"><div class="w">
  <div>
   <span class="lab">Portfolio creativo / Paraguay</span>
-  <h1 class="serif">Ordeno ideas.<br>Diseño <em>marcas.</em></h1>
+  <h1 class="serif"><span class="l1">Ordeno ideas.</span><span class="l2"><span class="d">Diseño</span><br><em>marcas.</em></span></h1>
   <p>Soy José Caballero, diseñador gráfico y creativo digital en Asunción. Trabajo en campañas visuales, contenido para redes, identidad de marca, editorial y motion graphics.</p>
   <div class="btns"><a href="#trabajos" class="btn p">Explorar trabajos ↘</a><a href="CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g">Ver CV ↗</a></div>
  </div>
  <div class="arch">
-  <figure class="pol p1"><img src="p_br0.webp" alt="CPS" loading="eager"><small>CPS</small></figure>
+    <figure class="pol p1"><img src="p_br0.webp" alt="CPS" loading="eager"><small>CPS</small></figure>
   <figure class="pol p2"><img src="p_bri.webp" alt="Interamericano"><small>Interamericano</small></figure>
   <figure class="pol p3 n"><img src="p_cronos.webp" alt="Cronos Academy"><small>Cronos</small></figure>
   <figure class="pol p4"><img src="p_idx.webp" alt="Index"><small>Index</small></figure>
   <figure class="pol p5"><img src="p_lq1.webp" alt="Luqueñita"><small>Luqueñita</small></figure>
   <figure class="pol p6 n"><img src="p_ix3.webp" alt="Index espacios"><small>Index · Espacios</small></figure>
   <figure class="pol p7"><img src="p_sm2.webp" alt="Smartum"><small>Smartum</small></figure>
-  <div class="fl a"><img src="c_gerox.webp" alt="Gerox"></div>
-  <div class="fl b"><img src="c_doba.webp" alt="DOBA"></div>
+  
+  <figure class="pol wd pg"><img src="c_gerox.webp" alt="Gerox"><small>Gerox</small></figure>
+  <figure class="pol wd pd"><img src="c_doba.webp" alt="DOBA S.A."><small>DOBA S.A.</small></figure>
  </div>
 </div></div>
 
@@ -167,7 +172,7 @@ footer .w{display:flex;justify-content:space-between}
   <p>Mi especialidad es el <b style="color:var(--sand)">diseño y la edición financiera</b>, y es mi fuerte: convertir tasas, productos de inversión y contenido de mercado en piezas claras, confiables y atractivas, tanto en campañas como en video y motion.</p>
   <p>Trabajo a diario con Illustrator, Photoshop y herramientas de IA integradas al flujo de producción. Vengo de gastronomía y hotelería (2013–2019) y desde 2020 me dedico al diseño.</p>
   <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>Identidad de marca</span><span>Redes sociales</span><span>Diseño editorial</span><span>Video y motion</span><span>IA en el flujo de trabajo</span><span>UX/UI fundamentos</span></div>
-  <div class="stats"><div><b>12</b><small>proyectos destacados</small></div><div><b>6</b><small>años en diseño</small></div></div>
+  <div class="stats"><div><b>+800</b><small>trabajos gráficos y videos</small></div><div><b>12</b><small>proyectos destacados</small></div><div><b>6</b><small>años en diseño</small></div></div>
   <div class="exp">
    <div><span><b>Diseñador Gráfico &amp; Content Creative</b><small>Grupo Trifecta S.A. · Index Casa de Bolsa · Smartum ITS</small></span><em>ABR 2024 — HOY</em></div>
    <div><span><b>Asistente de cátedra · Diplomado UX/UI</b><small>Universidad Comunera (UCOM)</small></span><em>AGO — NOV 2024</em></div>
