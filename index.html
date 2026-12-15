@@ -52,6 +52,7 @@ h1 .l2 em::after{content:"";position:absolute;left:0;right:6%;bottom:-.08em;heig
 .p5{width:41%;left:56%;top:39%;transform:rotate(-5deg);z-index:3}
 .p6{width:43%;left:12%;top:67%;transform:rotate(-4deg);z-index:2}
 .p7{width:40%;left:55%;top:66%;transform:rotate(7deg);z-index:2}
+.p8{width:34%;left:33%;top:47%;transform:rotate(3deg);z-index:5}
 .pol.wd img{aspect-ratio:4/3}
 .pg{width:44%;left:-12%;top:52%;transform:rotate(-8deg);z-index:6}
 .pd{width:40%;left:66%;top:11%;transform:rotate(6deg);z-index:6}
@@ -145,6 +146,7 @@ footer .w{display:flex;justify-content:space-between}
   <figure class="pol p6 n"><img src="p_ix3.webp" alt="Index espacios"><small>Index · Espacios</small></figure>
   <figure class="pol p7"><img src="p_sm2.webp" alt="Smartum"><small>Smartum</small></figure>
   
+  <figure class="pol p8"><img src="p_inter.webp" alt="Interamericano campaña"><small>Campaña 2027</small></figure>
   <figure class="pol wd pg"><img src="c_gerox.webp" alt="Gerox"><small>Gerox</small></figure>
   <figure class="pol wd pd"><img src="c_doba.webp" alt="DOBA S.A."><small>DOBA S.A.</small></figure>
  </div>
@@ -172,7 +174,7 @@ footer .w{display:flex;justify-content:space-between}
   <p>Mi especialidad es el <b style="color:var(--sand)">diseño y la edición financiera</b>, y es mi fuerte: convertir tasas, productos de inversión y contenido de mercado en piezas claras, confiables y atractivas, tanto en campañas como en video y motion.</p>
   <p>Trabajo a diario con Illustrator, Photoshop y herramientas de IA integradas al flujo de producción. Vengo de gastronomía y hotelería (2013–2019) y desde 2020 me dedico al diseño.</p>
   <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>Identidad de marca</span><span>Redes sociales</span><span>Diseño editorial</span><span>Video y motion</span><span>IA en el flujo de trabajo</span><span>UX/UI fundamentos</span></div>
-  <div class="stats"><div><b>+1000</b><small>trabajos gráficos y videos</small></div><div><b>12</b><small>proyectos destacados</small></div><div><b>6</b><small>años en diseño</small></div></div>
+  <div class="stats"><div><b>+1000</b><small>piezas gráficas y sus variantes</small></div><div><b>12</b><small>proyectos destacados</small></div><div><b>6</b><small>años en diseño</small></div></div>
   <div class="exp">
    <div><span><b>Diseñador Gráfico &amp; Content Creative</b><small>Grupo Trifecta S.A. · Index Casa de Bolsa · Smartum ITS</small></span><em>ABR 2024 — HOY</em></div>
    <div><span><b>Asistente de cátedra · Diplomado UX/UI</b><small>Universidad Comunera (UCOM)</small></span><em>AGO — NOV 2024</em></div>
@@ -203,7 +205,7 @@ const P=[
 {t:'Gerox · Manual de identidad',c:'Identidad visual',n:'3 láminas',k:'gerox',h:'h_gerox',g:['g_gerox1','g_gerox2']},
 {t:'Interamericano · Campaña 2027',c:'Campañas',n:'piezas y señalética',k:'inter',h:'h_inter',g:['g_inter1','g_inter2','g_cartel']},
 {t:'CPS · Campaña 2027',c:'Campañas',n:'pautas y pantallas',k:'cps',h:'h_cps',g:['g_cps1','g_cps2','g_cps3']},
-{t:'Reels para Red Educativa',c:'Redes sociales',n:'4 reels',k:'reels',h:'h_reels',g:['g_v_admin','g_v_caacupe','g_v_feria','g_v_inicial']},
+{t:'Reels para Red Educativa',c:'Reels',n:'4 reels',k:'reels',h:'h_reels',g:['g_v_admin','g_v_caacupe','g_v_feria','g_v_inicial']},
 {t:'Brochures 2027',c:'Editorial',n:'por carrera',k:'broch',h:'h_broch',g:['g_br0','g_br1','g_br2','g_bri']},
 {t:'Index · Manual de identidad',c:'Identidad visual',n:'manual completo',k:'index',h:'h_index',g:['g_ix1','g_ix2','g_ix3']},
 {t:'Index en redes',c:'Redes sociales',n:'piezas',k:'idx',h:'h_idx',g:['g_idx']},
@@ -214,7 +216,7 @@ const P=[
 const cover={motion:'c_motion',doba:'c_doba',gerox:'c_gerox',inter:'c_inter',cps:'c_cps',reels:'c_reels',broch:'c_broch',index:'c_index',idx:'c_idx',smartum:'c_smartum',luqu:'c_luqu',cronos:'c_cronos'};
 const V=[['motion','Index · Mi primer motion','Motion graphics institucional'],['inicial','Reel · Educación Inicial','Interamericano'],['feria','Reel · Feria de carreras','Red Educativa'],['caacupe','Reel · Caacupé','Red Educativa'],['admin','Reel · Administración','Interamericano']];
 const $=s=>document.querySelector(s);
-const TK=['Diseño gráfico','Identidad de marca','Redes sociales','Motion graphics','Diseño editorial'];
+const TK=['Diseño gráfico','Identidad de marca','Redes sociales','Motion graphics','Diseño editorial','Edición de video','Presentaciones corporativas'];
 $('#mq').innerHTML=Array(6).fill(TK.map(t=>`<span class="t"><b>▬</b><span>${t}</span></span>`).join('')).join('');
 (function(){const els=[...document.querySelectorAll('#mq .t')],ST=['','up','','dn'],AR={'':'▬',up:'▲',dn:'▼'};let k=0;
 function paint(){els.forEach((e,i)=>{const st=ST[(k+(i%5)*2+(i%5>1?1:0))%4];e.className='t'+(st?' '+st:'');e.firstChild.textContent=AR[st]})}
