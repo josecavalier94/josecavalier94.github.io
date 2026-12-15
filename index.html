@@ -108,7 +108,7 @@ footer .w{display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="#inicio" class="logo"><img src="a/logo.png" alt="José Caballero"></a>
+<header><div class="w"><a href="#inicio" class="logo"><img src="logo.png" alt="José Caballero"></a>
 <nav><a href="#trabajos">Trabajos</a><a href="#video">Video</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto" class="pill">Contacto ↗</a></nav></div></header>
 
 <main id="inicio">
@@ -117,12 +117,12 @@ footer .w{display:flex;justify-content:space-between}
   <span class="lab">Portfolio creativo / Paraguay</span>
   <h1 class="serif">Ordeno ideas.<br>Diseño <em>marcas.</em></h1>
   <p>Soy José Caballero, diseñador gráfico y creativo digital en Asunción. Trabajo en campañas visuales, contenido para redes, identidad de marca, editorial y motion graphics.</p>
-  <div class="btns"><a href="#trabajos" class="btn p">Explorar trabajos ↘</a><a href="a/CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g">Ver CV ↗</a></div>
+  <div class="btns"><a href="#trabajos" class="btn p">Explorar trabajos ↘</a><a href="CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g">Ver CV ↗</a></div>
  </div>
  <div class="arch">
-  <div class="ph"><div class="glow"></div><img src="a/jose-cut.webp" alt="José Caballero"></div>
-  <div class="fl a"><img src="a/c_gerox.webp" alt="Gerox"></div>
-  <div class="fl b"><img src="a/c_doba.webp" alt="DOBA"></div>
+  <div class="ph"><div class="glow"></div><img src="jose-cut.webp" alt="José Caballero"></div>
+  <div class="fl a"><img src="c_gerox.webp" alt="Gerox"></div>
+  <div class="fl b"><img src="c_doba.webp" alt="DOBA"></div>
   <div class="cap">José Caballero / Diseñador gráfico</div>
  </div>
 </div></div>
@@ -141,7 +141,7 @@ footer .w{display:flex;justify-content:space-between}
 </div></section>
 
 <section id="sobre-mi"><div class="w about">
- <div class="pt"><img src="a/jose-full.webp" alt="José Caballero" loading="lazy"><span>José Caballero / PY</span></div>
+ <div class="pt"><img src="jose-full.webp" alt="José Caballero" loading="lazy"><span>José Caballero / PY</span></div>
  <div>
   <span class="lab">Perfil / Sobre mí</span>
   <h2 class="serif">Diseño con <em>criterio.</em></h2>
@@ -193,13 +193,13 @@ const $=s=>document.querySelector(s);
 $('#mq').innerHTML=Array(2).fill('<span>Diseño gráfico</span><i>✳</i><span>Identidad de marca</span><i>✳</i><span>Redes sociales</span><i>✳</i><span>Motion graphics</span><i>✳</i><span>Diseño editorial</span><i>✳</i>').join('').replace(/(<span>.*?<\/span><i>✳<\/i>)/g,'$1');
 const cats=['Todos',...new Set(P.map(p=>p.c))];
 $('#chips').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
-$('#grid').innerHTML=P.map((p,i)=>`<a class="card" href="#" data-i="${i}" data-c="${p.c}"><div class="im"><img src="a/${cover[p.k]}.webp" alt="${p.t}" loading="lazy"></div><div class="meta"><div><small>${p.c} · ${p.n}</small><b>${p.t}</b></div><span>↗</span></div></a>`).join('');
+$('#grid').innerHTML=P.map((p,i)=>`<a class="card" href="#" data-i="${i}" data-c="${p.c}"><div class="im"><img src="${cover[p.k]}.webp" alt="${p.t}" loading="lazy"></div><div class="meta"><div><small>${p.c} · ${p.n}</small><b>${p.t}</b></div><span>↗</span></div></a>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='Todos'&&c.dataset.c!==b.dataset.c))};
-$('#vids').innerHTML=V.map(v=>`<div class="vid"><video src="v/${v[0]}.mp4" controls playsinline preload="none" poster=""></video><b>${v[1]}</b><small>${v[2]}</small></div>`).join('');
+$('#vids').innerHTML=V.map(v=>`<div class="vid"><video src="${v[0]}.mp4" controls playsinline preload="none" poster=""></video><b>${v[1]}</b><small>${v[2]}</small></div>`).join('');
 document.querySelectorAll('.vid video').forEach(v=>{v.preload='metadata'});
 let cur=0;
 function open_(i){cur=(i+P.length)%P.length;const p=P[cur];$('#mt').textContent=p.t;
- $('#mb').innerHTML=`<img src="a/${p.h}.webp" alt="${p.t}">`+(p.v||[]).map(v=>`<video src="v/${v}.mp4" controls playsinline preload="metadata"></video>`).join('')+p.g.map(g=>`<img src="a/${g}.webp" loading="lazy" alt="">`).join('');
+ $('#mb').innerHTML=`<img src="${p.h}.webp" alt="${p.t}">`+(p.v||[]).map(v=>`<video src="${v}.mp4" controls playsinline preload="metadata"></video>`).join('')+p.g.map(g=>`<img src="${g}.webp" loading="lazy" alt="">`).join('');
  $('#mo').classList.add('on');$('#mo').scrollTop=0;document.body.style.overflow='hidden'}
 function close_(){$('#mo').classList.remove('on');document.body.style.overflow='';document.querySelectorAll('#mb video').forEach(v=>v.pause())}
 $('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;e.preventDefault();open_(+c.dataset.i)};
