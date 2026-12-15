@@ -33,18 +33,31 @@ h1{font-size:clamp(32px,4.4vw,62px);line-height:1;margin:22px 0 28px}
 .btn{display:inline-flex;gap:8px;align-items:center;padding:14px 24px;border-radius:99px;font-weight:600;font-size:14px;transition:.25s;cursor:pointer;border:1px solid var(--sand)}
 .btn.p{background:var(--sand);color:var(--bg)}.btn.p:hover{background:var(--sand2)}
 .btn.g{color:var(--sand)}.btn.g:hover{background:rgba(203,180,140,.12)}
-.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,#2A3D6B 0%,var(--navy) 55%,#0F1830 100%);border:1px solid var(--line);overflow:visible;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.arch .ph{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.arch .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:98%;width:auto}
-.arch .glow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 40% at 50% 100%,rgba(203,180,140,.25),transparent 70%)}
-.fl{position:absolute;width:42%;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);border:1px solid var(--line);transition:transform .5s}
+.arch{position:relative;aspect-ratio:4/5;width:100%;margin-bottom:60px}
+.pol{position:absolute;background:#F3EEE3;padding:3% 3% 0;box-shadow:0 18px 36px -12px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.35);transition:transform .5s,z-index 0s}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--navy)}
+.pol small{display:block;text-align:center;color:#16213A;font-size:clamp(8px,.85vw,11px);letter-spacing:.14em;font-weight:700;text-transform:uppercase;padding:9% 0 8%}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:34%;height:18px;margin-left:-17%;background:rgba(203,180,140,.55);transform:rotate(-3deg)}
+.pol.n::before{display:none}
+.pol:hover{transform:rotate(0deg) scale(1.05)!important;z-index:9!important}
+.p1{width:46%;left:1%;top:1%;transform:rotate(-7deg);z-index:2}
+.p2{width:43%;left:52%;top:-1%;transform:rotate(5deg);z-index:1}
+.p3{width:39%;left:30%;top:22%;transform:rotate(-2deg);z-index:4}
+.p4{width:42%;left:-2%;top:42%;transform:rotate(6deg);z-index:3}
+.p5{width:41%;left:56%;top:39%;transform:rotate(-5deg);z-index:3}
+.p6{width:43%;left:12%;top:67%;transform:rotate(-4deg);z-index:2}
+.p7{width:40%;left:55%;top:66%;transform:rotate(7deg);z-index:2}
+.fl{position:absolute;z-index:6;width:42%;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);border:1px solid var(--line);transition:transform .5s}
 .fl img{display:block;width:100%}
 .fl.a{left:-14%;bottom:12%;transform:rotate(-6deg)}.fl.b{right:-12%;top:14%;transform:rotate(5deg);width:38%}
 .arch:hover .fl.a{transform:rotate(-8deg) translateY(-6px)}.arch:hover .fl.b{transform:rotate(7deg) translateY(-6px)}
-.cap{position:absolute;left:18px;bottom:-14px;background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);z-index:3}
+.cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-34px;white-space:nowrap;background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);z-index:3}
 .strip{border-block:1px solid var(--line);background:rgba(22,33,58,.5);overflow:hidden;white-space:nowrap}
-.strip div{display:inline-flex;gap:46px;padding:18px 0;animation:mq 34s linear infinite;font-size:12px;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
-.strip i{color:var(--sand);font-style:normal}
+.strip div{display:inline-flex;padding:16px 0;animation:mq 60s linear infinite;font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;will-change:transform}
+.strip .t{display:inline-flex;align-items:center;gap:9px;margin-right:54px;color:#F3EEE3;transition:color .35s,text-shadow .35s;font-variant-numeric:tabular-nums}
+.strip .t b{font-size:10px;letter-spacing:0;width:12px;text-align:center}
+.strip .t.up{color:#22C55E;text-shadow:0 0 14px rgba(34,197,94,.55)}
+.strip .t.dn{color:#EF4444;text-shadow:0 0 14px rgba(239,68,68,.55)}
 @keyframes mq{to{transform:translateX(-50%)}}
 section{padding:110px 0 20px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
@@ -102,7 +115,7 @@ footer .w{display:flex;justify-content:space-between}
 .mo .body{max-width:1100px;margin:0 auto;padding:26px 22px 80px}
 .mo .body img{width:100%;display:block;border-radius:14px;margin-bottom:22px;background:var(--navy)}
 .mo .body video{display:block;max-width:420px;width:100%;margin:0 auto 22px;border-radius:14px;border:1px solid var(--line)}
-@media(max-width:900px){.hero .w,.about{grid-template-columns:1fr}.arch{max-width:420px;margin:10px auto 0}.grid{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr 1fr}.about .pt{position:static}.fl.a{left:-4%}.fl.b{right:-4%}.serv{grid-template-columns:1fr}}
+@media(max-width:900px){.hero .w,.about{grid-template-columns:1fr}.arch{max-width:420px;margin:10px auto 70px}.grid{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr 1fr}.about .pt{position:static}.fl.a{left:-4%}.fl.b{right:-4%}.serv{grid-template-columns:1fr}}
 @media(max-width:600px){nav a:not(.pill){display:none}.grid{grid-template-columns:1fr}.sh p{max-width:none}section{padding-top:80px}.stats{gap:28px}}
 @media(prefers-reduced-motion:reduce){.strip div{animation:none}}
 </style>
@@ -120,10 +133,15 @@ footer .w{display:flex;justify-content:space-between}
   <div class="btns"><a href="#trabajos" class="btn p">Explorar trabajos ↘</a><a href="CV-Jose-Caballero.pdf" target="_blank" rel="noopener" class="btn g">Ver CV ↗</a></div>
  </div>
  <div class="arch">
-  <div class="ph"><div class="glow"></div><img src="jose-cut.webp" alt="José Caballero"></div>
+  <figure class="pol p1"><img src="p_br0.webp" alt="CPS" loading="eager"><small>CPS</small></figure>
+  <figure class="pol p2"><img src="p_bri.webp" alt="Interamericano"><small>Interamericano</small></figure>
+  <figure class="pol p3 n"><img src="p_cronos.webp" alt="Cronos Academy"><small>Cronos</small></figure>
+  <figure class="pol p4"><img src="p_idx.webp" alt="Index"><small>Index</small></figure>
+  <figure class="pol p5"><img src="p_lq1.webp" alt="Luqueñita"><small>Luqueñita</small></figure>
+  <figure class="pol p6 n"><img src="p_ix3.webp" alt="Index espacios"><small>Index · Espacios</small></figure>
+  <figure class="pol p7"><img src="p_sm2.webp" alt="Smartum"><small>Smartum</small></figure>
   <div class="fl a"><img src="c_gerox.webp" alt="Gerox"></div>
   <div class="fl b"><img src="c_doba.webp" alt="DOBA"></div>
-  <div class="cap">José Caballero / Diseñador gráfico</div>
  </div>
 </div></div>
 
@@ -146,6 +164,7 @@ footer .w{display:flex;justify-content:space-between}
   <span class="lab">Perfil / Sobre mí</span>
   <h2 class="serif">Diseño con <em>criterio.</em></h2>
   <p>Diseñador gráfico y creativo digital, con experiencia en agencias, instituciones educativas y empresas del sector financiero. Participo en la conceptualización, los key visuals y la ejecución de campañas.</p>
+  <p>Mi especialidad es el <b style="color:var(--sand)">diseño y la edición financiera</b>, y es mi fuerte: convertir tasas, productos de inversión y contenido de mercado en piezas claras, confiables y atractivas, tanto en campañas como en video y motion.</p>
   <p>Trabajo a diario con Illustrator, Photoshop y herramientas de IA integradas al flujo de producción. Vengo de gastronomía y hotelería (2013–2019) y desde 2020 me dedico al diseño.</p>
   <div class="tools"><span>Illustrator</span><span>Photoshop</span><span>Identidad de marca</span><span>Redes sociales</span><span>Diseño editorial</span><span>Video y motion</span><span>IA en el flujo de trabajo</span><span>UX/UI fundamentos</span></div>
   <div class="stats"><div><b>12</b><small>proyectos destacados</small></div><div><b>6</b><small>años en diseño</small></div></div>
@@ -190,7 +209,12 @@ const P=[
 const cover={motion:'c_motion',doba:'c_doba',gerox:'c_gerox',inter:'c_inter',cps:'c_cps',reels:'c_reels',broch:'c_broch',index:'c_index',idx:'c_idx',smartum:'c_smartum',luqu:'c_luqu',cronos:'c_cronos'};
 const V=[['motion','Index · Mi primer motion','Motion graphics institucional'],['inicial','Reel · Educación Inicial','Interamericano'],['feria','Reel · Feria de carreras','Red Educativa'],['caacupe','Reel · Caacupé','Red Educativa'],['admin','Reel · Administración','Interamericano']];
 const $=s=>document.querySelector(s);
-$('#mq').innerHTML=Array(2).fill('<span>Diseño gráfico</span><i>✳</i><span>Identidad de marca</span><i>✳</i><span>Redes sociales</span><i>✳</i><span>Motion graphics</span><i>✳</i><span>Diseño editorial</span><i>✳</i>').join('').replace(/(<span>.*?<\/span><i>✳<\/i>)/g,'$1');
+const TK=['Diseño gráfico','Identidad de marca','Redes sociales','Motion graphics','Diseño editorial'];
+$('#mq').innerHTML=Array(6).fill(TK.map(t=>`<span class="t"><b>▬</b><span>${t}</span></span>`).join('')).join('');
+(function(){const els=[...document.querySelectorAll('#mq .t')],ST=['','up','','dn'],AR={'':'▬',up:'▲',dn:'▼'};let k=0;
+function paint(){els.forEach((e,i)=>{const st=ST[(k+(i%5)*2+(i%5>1?1:0))%4];e.className='t'+(st?' '+st:'');e.firstChild.textContent=AR[st]})}
+paint();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{k++;paint()},900)})();
 const cats=['Todos',...new Set(P.map(p=>p.c))];
 $('#chips').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
 $('#grid').innerHTML=P.map((p,i)=>`<a class="card" href="#" data-i="${i}" data-c="${p.c}"><div class="im"><img src="${cover[p.k]}.webp" alt="${p.t}" loading="lazy"></div><div class="meta"><div><small>${p.c} · ${p.n}</small><b>${p.t}</b></div><span>↗</span></div></a>`).join('');
